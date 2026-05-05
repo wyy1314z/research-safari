@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-safari"
+version = "0.1.0"
+description = "FastAPI MVP for turning research papers into habitats, creatures, and hypotheses."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Research Safari" }]
+keywords = ["fastapi", "research", "llm", "papers", "agents"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Framework :: FastAPI",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "fastapi>=0.115,<1.0",
+  "openai>=1.30,<2.0",
+  "pydantic>=2.7,<3.0",
+  "pypdf>=5.0,<6.0",
+  "python-multipart>=0.0.9,<1.0",
+  "uvicorn>=0.30,<1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2,<9.0"]
+
+[tool.setuptools]
+package-dir = {"" = "backend"}
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+
+[tool.setuptools.package-data]
+research_safari = ["static/*.html"]

@@ -1,0 +1,97 @@
+{
+  "paper": {
+    "id": "paper_demo_001",
+    "title": "Spatial immune neighborhoods and therapy response",
+    "abstract": "Demo abstract for Research Safari design.",
+    "year": 2026
+  },
+  "paper_habitat": {
+    "summary": "该论文栖息地围绕空间免疫邻域、细胞互作和治疗响应预测展开。",
+    "hidden_quests": [
+      "寻找空间邻域是否具有因果作用的证据。",
+      "比较图神经网络和传统空间统计方法的可解释性。"
+    ]
+  },
+  "creatures": [
+    {
+      "id": "creature_demo_001",
+      "name": "空间免疫邻域",
+      "type": "concept",
+      "summary": "描述组织空间中免疫细胞及其邻近细胞形成的局部生态结构。",
+      "disciplines": ["tumor immunology", "spatial transcriptomics"],
+      "source_paper_ids": ["paper_demo_001"],
+      "rarity": "rare",
+      "evidence_level": 2,
+      "mastery_level": 1,
+      "skills": ["机制解释", "跨域融合"],
+      "weaknesses": ["因果证据不足"]
+    },
+    {
+      "id": "creature_demo_002",
+      "name": "图神经网络",
+      "type": "method",
+      "summary": "用于建模节点及其关系结构的机器学习方法，可用于空间细胞图建模。",
+      "disciplines": ["machine learning", "computational biology"],
+      "source_paper_ids": ["paper_demo_001"],
+      "rarity": "uncommon",
+      "evidence_level": 3,
+      "mastery_level": 2,
+      "skills": ["关系建模", "预测建模"],
+      "weaknesses": ["可解释性不足"]
+    }
+  ],
+  "fusion_result": {
+    "id": "hypothesis_demo_001",
+    "title": "空间免疫邻域的图结构特征可预测免疫治疗响应",
+    "input_creature_ids": ["creature_demo_001", "creature_demo_002"],
+    "mechanism_chain": [
+      {
+        "step": 1,
+        "head": "空间免疫邻域",
+        "relation": "影响",
+        "tail": "免疫细胞互作",
+        "claim": "空间邻域结构可能改变局部免疫细胞之间的接触机会和信号交换。"
+      },
+      {
+        "step": 2,
+        "head": "免疫细胞互作",
+        "relation": "调节",
+        "tail": "局部免疫抑制状态",
+        "claim": "不同互作模式可能对应不同程度的免疫激活或免疫抑制。"
+      },
+      {
+        "step": 3,
+        "head": "局部免疫抑制状态",
+        "relation": "预测",
+        "tail": "免疫治疗响应",
+        "claim": "如果图结构特征能反映局部免疫状态，则它可能预测治疗响应。"
+      }
+    ],
+    "scores": {
+      "novelty": 0.67,
+      "testability": 0.82,
+      "mechanistic_clarity": 0.74,
+      "evidence_strength": 0.48,
+      "risk": 0.41
+    },
+    "risk_points": [
+      "空间相关性可能被误判为因果关系。",
+      "图神经网络预测性能可能来自数据偏差而非生物机制。"
+    ],
+    "next_quests": [
+      {
+        "title": "寻找带免疫治疗结局的空间组学队列",
+        "type": "evidence"
+      },
+      {
+        "title": "比较 GNN 与空间统计基线",
+        "type": "method"
+      },
+      {
+        "title": "设计可解释性分析以定位关键细胞邻域",
+        "type": "experiment"
+      }
+    ]
+  }
+}
+

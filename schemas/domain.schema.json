@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://research-safari.local/schemas/domain.schema.json",
+  "title": "Research Safari Domain Schema",
+  "type": "object",
+  "definitions": {
+    "Paper": {
+      "type": "object",
+      "required": ["id", "title"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "abstract": { "type": "string" },
+        "doi": { "type": "string" },
+        "year": { "type": "integer" },
+        "venue": { "type": "string" },
+        "authors": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "SourceSpan": {
+      "type": "object",
+      "required": ["paper_id", "text"],
+      "properties": {
+        "paper_id": { "type": "string" },
+        "section": { "type": "string" },
+        "text": { "type": "string" }
+      }
+    },
+    "Creature": {
+      "type": "object",
+      "required": ["id", "name", "type", "summary"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["concept", "method", "mechanism", "dataset", "metric", "limitation"]
+        },
+        "summary": { "type": "string" },
+        "disciplines": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "source_paper_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "source_spans": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/SourceSpan" }
+        },
+        "rarity": {
+          "type": "string",
+          "enum": ["common", "uncommon", "rare", "legendary"]
+        },
+        "evidence_level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "mastery_level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "skills": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "weaknesses": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "MechanismStep": {
+      "type": "object",
+      "required": ["step", "head", "relation", "tail", "claim"],
+      "properties": {
+        "step": { "type": "integer" },
+        "head": { "type": "string" },
+        "relation": { "type": "string" },
+        "tail": { "type": "string" },
+        "claim": { "type": "string" }
+      }
+    },
+    "Hypothesis": {
+      "type": "object",
+      "required": ["id", "title", "mechanism_chain"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "short_pitch": { "type": "string" },
+        "input_creature_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "mechanism_chain": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/MechanismStep" }
+        },
+        "supporting_evidence_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "counter_evidence_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "scores": {
+          "type": "object",
+          "properties": {
+            "novelty": { "type": "number", "minimum": 0, "maximum": 1 },
+            "testability": { "type": "number", "minimum": 0, "maximum": 1 },
+            "mechanistic_clarity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "evidence_strength": { "type": "number", "minimum": 0, "maximum": 1 },
+            "risk": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "risk_points": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "next_quest_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "Quest": {
+      "type": "object",
+      "required": ["id", "title", "type"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["reading", "evidence", "method", "writing", "experiment"]
+        },
+        "description": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["todo", "doing", "done", "rejected"]
+        }
+      }
+    }
+  }
+}
+

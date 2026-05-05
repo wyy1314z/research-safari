@@ -1,0 +1,145 @@
+openapi: 3.1.0
+info:
+  title: Research Safari API Draft
+  version: 0.1.0
+paths:
+  /papers:
+    post:
+      summary: Create a paper record from metadata or text
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                abstract:
+                  type: string
+                raw_text:
+                  type: string
+      responses:
+        "200":
+          description: Paper created
+  /papers/{paper_id}/habitat:
+    post:
+      summary: Build a paper habitat and extract creature candidates
+      parameters:
+        - name: paper_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "202":
+          description: Habitat job accepted
+  /jobs/{job_id}:
+    get:
+      summary: Get async job status
+      parameters:
+        - name: job_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Job status
+  /creatures:
+    get:
+      summary: List user's captured creatures
+      responses:
+        "200":
+          description: Creature list
+  /creatures/{creature_id}/capture:
+    post:
+      summary: Accept, edit, or reject a creature candidate
+      parameters:
+        - name: creature_id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - action
+              properties:
+                action:
+                  type: string
+                  enum: [accept, edit, reject]
+                edited_creature:
+                  type: object
+      responses:
+        "200":
+          description: Capture state updated
+  /companion/chat:
+    post:
+      summary: Chat with the long-term research companion
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - message
+              properties:
+                message:
+                  type: string
+      responses:
+        "200":
+          description: Companion response
+  /fusion/recipes:
+    post:
+      summary: Create a fusion recipe from selected creatures
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - creature_ids
+                - mode
+              properties:
+                creature_ids:
+                  type: array
+                  items:
+                    type: string
+                mode:
+                  type: string
+                  enum: [conservative, exploratory, experimental]
+      responses:
+        "202":
+          description: Fusion job accepted
+  /hypotheses:
+    get:
+      summary: List generated hypotheses
+      responses:
+        "200":
+          description: Hypothesis list
+  /hypotheses/{hypothesis_id}/critique:
+    post:
+      summary: Run Skeptic Agent critique on a hypothesis
+      parameters:
+        - name: hypothesis_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "202":
+          description: Critique job accepted
+  /quests:
+    get:
+      summary: List current research quests
+      responses:
+        "200":
+          description: Quest list
+
