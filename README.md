@@ -8,6 +8,14 @@ Paper -> Habitat -> Creature -> EcoPool -> Fusion -> Hypothesis -> Quest
 
 当前仓库已经包含一个可运行的 FastAPI + SQLite + 单页前端 MVP，并提供 PDF 导入、论文结构化抽取、Creature 捕捉、Fusion 假设生成和 Literature Scout 检索能力。
 
+## 项目预览
+
+![Research Safari overview](docs/assets/readme-hero.svg)
+
+![Research Safari core loop](docs/assets/readme-loop.svg)
+
+![Research Safari architecture](docs/assets/readme-architecture.svg)
+
 ## 项目能力
 
 - 上传论文 PDF 或手动创建 Paper。
@@ -108,6 +116,8 @@ OPENAI_API_KEY=...
 OPENAI_BASE_URL=https://api.openai.com/v1
 RESEARCH_SAFARI_MODEL=...
 ```
+
+也可以直接在网页启动页填写这三项。页面会调用 `GET /config/llm` 检查配置状态，并通过 `POST /config/llm` 保存到 `config/.env`；保存后会立即更新当前后端进程，无需重启即可继续登录和使用。
 
 如果真实模型调用失败，且 `RESEARCH_SAFARI_LLM_FALLBACK_TO_MOCK=true`，后端会自动退回本地 mock 输出，避免开发流程被卡住。
 

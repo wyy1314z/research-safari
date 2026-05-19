@@ -19,7 +19,7 @@ from .auth import (
     get_user_by_session,
     rotate_api_token,
 )
-from .config import settings
+from .config import save_openai_config_to_env, settings
 from .db import get_conn, init_db
 from .models import (
     AuthRequest,
@@ -33,6 +33,8 @@ from .models import (
     HealthResponse,
     HistoryResponse,
     Hypothesis,
+    LLMConfigRequest,
+    LLMConfigResponse,
     LiteratureImportRequest,
     LiteratureRecommendationResponse,
     Paper,
@@ -101,6 +103,38 @@ def health() -> HealthResponse:
         database_path=str(settings.database_path),
         llm_provider=settings.llm_provider,
         model_configured=settings.has_openai_credentials,
+        openai_base_url=settings.openai_base_url,
+        model=settings.model or "",
+    )
+
+
+@app.get("/config/llm", response_model=LLMConfigResponse)
+def get_llm_config_endpoint() -> LLMConfigResponse:
+    return _llm_config_response()
+
+
+@app.post("/config/llm", response_model=LLMConfigResponse)
+def save_llm_config_endpoint(payload: LLMConfigRequest) -> LLMConfigResponse:
+    api_key = payload.openai_api_key.strip()
+    base_url = payload.openai_base_url.strip().rstrip("/")
+    model = payload.model.strip()
+    if not api_key or not base_url or not model:
+        raise HTTPException(status_code=400, detail="OPENAI_API_KEY, OPENAI_BASE_URL and RESEARCH_SAFARI_MODEL are required")
+    if not (base_url.startswith("http://") or base_url.startswith("https://")):
+        raise HTTPException(status_code=400, detail="OPENAI_BASE_URL must start with http:// or https://")
+    saved_path = save_openai_config_to_env(api_key=api_key, base_url=base_url, model=model)
+    return _llm_config_response(saved_path=str(saved_path))
+
+
+def _llm_config_response(saved_path: str = "") -> LLMConfigResponse:
+    api_key = settings.openai_api_key or ""
+    preview = f"{api_key[:6]}...{api_key[-4:]}" if len(api_key) > 12 else ("已填写" if api_key else "")
+    return LLMConfigResponse(
+        configured=settings.has_openai_credentials,
+        openai_base_url=settings.openai_base_url,
+        model=settings.model or "",
+        api_key_preview=preview,
+        saved_path=saved_path,
     )
 
 

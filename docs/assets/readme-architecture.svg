@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-labelledby="title desc">
+  <title id="title">Research Safari architecture</title>
+  <desc id="desc">A high-level architecture diagram for the Research Safari MVP.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f8efd8"/>
+      <stop offset="1" stop-color="#d8eef0"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#31402e" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="560" rx="38" fill="url(#bg)"/>
+  <text x="70" y="72" fill="#17211c" font-family="Georgia, serif" font-size="42" font-weight="800">MVP Architecture</text>
+  <text x="70" y="108" fill="#617069" font-family="Inter, ui-sans-serif, sans-serif" font-size="20">单页前端、FastAPI、SQLite、OpenAI-compatible LLM 与 OpenAlex 文献检索组成完整闭环。</text>
+  <g filter="url(#shadow)">
+    <rect x="80" y="160" width="260" height="250" rx="30" fill="#fffdf4" stroke="#ffffff"/>
+    <text x="210" y="210" text-anchor="middle" fill="#237a50" font-family="Inter, ui-sans-serif, sans-serif" font-size="18" font-weight="900" letter-spacing="2">FRONTEND</text>
+    <text x="210" y="258" text-anchor="middle" fill="#17211c" font-family="Georgia, serif" font-size="32" font-weight="800">Static Web UI</text>
+    <text x="210" y="302" text-anchor="middle" fill="#617069" font-family="Inter, ui-sans-serif, sans-serif" font-size="17">PDF upload</text>
+    <text x="210" y="332" text-anchor="middle" fill="#617069" font-family="Inter, ui-sans-serif, sans-serif" font-size="17">Creature Dex</text>
+    <text x="210" y="362" text-anchor="middle" fill="#617069" font-family="Inter, ui-sans-serif, sans-serif" font-size="17">EcoPool + Fusion Lab</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="510" y="130" width="260" height="310" rx="30" fill="#fffdf4" stroke="#ffffff"/>
+    <text x="640" y="180" text-anchor="middle" fill="#237a50" font-family="Inter, ui-sans-serif, sans-serif" font-size="18" font-weight="900" letter-spacing="2">BACKEND</text>
+    <text x="640" y="228" text-anchor="middle" fill="#17211c" font-family="Georgia, serif" font-size="32" font-weight="800">FastAPI</text>
+    <rect x="548" y="262" width="184" height="42" rx="21" fill="#e7f3ef"/>
+    <text x="640" y="289" text-anchor="middle" fill="#237a50" font-family="Inter, ui-sans-serif, sans-serif" font-size="15" font-weight="800">Habitat Builder</text>
+    <rect x="548" y="318" width="184" height="42" rx="21" fill="#fff8df"/>
+    <text x="640" y="345" text-anchor="middle" fill="#6d4f12" font-family="Inter, ui-sans-serif, sans-serif" font-size="15" font-weight="800">Fusion Agents</text>
+    <rect x="548" y="374" width="184" height="42" rx="21" fill="#dff0f2"/>
+    <text x="640" y="401" text-anchor="middle" fill="#285a5e" font-family="Inter, ui-sans-serif, sans-serif" font-size="15" font-weight="800">Literature Scout</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="940" y="92" width="260" height="150" rx="30" fill="#fffdf4" stroke="#ffffff"/>
+    <text x="1070" y="140" text-anchor="middle" fill="#237a50" font-family="Inter, ui-sans-serif, sans-serif" font-size="18" font-weight="900" letter-spacing="2">LLM</text>
+    <text x="1070" y="184" text-anchor="middle" fill="#17211c" font-family="Georgia, serif" font-size="28" font-weight="800">OpenAI-compatible</text>
+    <text x="1070" y="215" text-anchor="middle" fill="#617069" font-family="Inter, ui-sans-serif, sans-serif" font-size="16">JSON extraction + critique</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="940" y="300" width="260" height="150" rx="30" fill="#fffdf4" stroke="#ffffff"/>
+    <text x="1070" y="348" text-anchor="middle" fill="#237a50" font-family="Inter, ui-sans-serif, sans-serif" font-size="18" font-weight="900" letter-spacing="2">DATA</text>
+    <text x="1070" y="392" text-anchor="middle" fill="#17211c" font-family="Georgia, serif" font-size="28" font-weight="800">SQLite + OpenAlex</text>
+    <text x="1070" y="423" text-anchor="middle" fill="#617069" font-family="Inter, ui-sans-serif, sans-serif" font-size="16">history, creatures, papers</text>
+  </g>
+  <path d="M340 285 C405 285 445 285 510 285" fill="none" stroke="#237a50" stroke-width="6" stroke-linecap="round"/>
+  <path d="M770 238 C850 190 870 170 940 165" fill="none" stroke="#237a50" stroke-width="6" stroke-linecap="round"/>
+  <path d="M770 356 C850 378 870 382 940 382" fill="none" stroke="#237a50" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="428" cy="285" r="9" fill="#e9a93d"/>
+  <circle cx="850" cy="190" r="9" fill="#e9a93d"/>
+  <circle cx="850" cy="378" r="9" fill="#e9a93d"/>
+  <g transform="translate(80 470)">
+    <rect width="1120" height="48" rx="24" fill="#fffdf4" opacity="0.72"/>
+    <text x="560" y="31" text-anchor="middle" fill="#617069" font-family="Inter, ui-sans-serif, sans-serif" font-size="16">Mock fallback keeps the loop runnable locally; real API keys unlock production-style extraction and fusion.</text>
+  </g>
+</svg>

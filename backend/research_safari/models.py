@@ -35,6 +35,20 @@ class AuthResponse(BaseModel):
     api_token: str | None = None
 
 
+class LLMConfigRequest(BaseModel):
+    openai_api_key: str = Field(..., min_length=1)
+    openai_base_url: str = Field(..., min_length=1)
+    model: str = Field(..., min_length=1)
+
+
+class LLMConfigResponse(BaseModel):
+    configured: bool
+    openai_base_url: str
+    model: str
+    api_key_preview: str = ""
+    saved_path: str = ""
+
+
 class Paper(BaseModel):
     id: str
     title: str
@@ -293,3 +307,5 @@ class HealthResponse(BaseModel):
     database_path: str
     llm_provider: str
     model_configured: bool
+    openai_base_url: str = ""
+    model: str = ""

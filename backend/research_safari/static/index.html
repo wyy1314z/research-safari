@@ -2292,9 +2292,40 @@
     </div>
     <div class="auth-row">
       <span class="status-pill" id="authStatus">未登录</span>
+      <button class="secondary" id="configureModelBtn" style="display:none">模型配置</button>
       <button class="secondary" id="logoutBtn" style="display:none">退出</button>
     </div>
   </header>
+
+  <section class="panel login-panel" id="llmConfigPanel" style="display:none">
+    <div class="panel-inner">
+      <div class="section-title">
+        <div>
+          <div class="module-kicker">Model Key Setup</div>
+          <h2>配置大模型 API</h2>
+          <p class="module-note">使用 Research Safari 前，请填写模型调用所需的三项配置。保存后会写入项目的 <code>config/.env</code>，并立即用于当前后端进程。</p>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label for="modelApiKey">OPENAI_API_KEY</label>
+          <input id="modelApiKey" type="password" placeholder="请输入 API Key" autocomplete="off" />
+        </div>
+        <div>
+          <label for="modelBaseUrl">OPENAI_BASE_URL</label>
+          <input id="modelBaseUrl" placeholder="例如 https://api.openai.com/v1" autocomplete="off" />
+        </div>
+        <div>
+          <label for="modelName">RESEARCH_SAFARI_MODEL</label>
+          <input id="modelName" placeholder="例如 gpt-4.1 / deepseek-v3.2 / 你的模型名" autocomplete="off" />
+        </div>
+      </div>
+      <div class="actions">
+        <button id="saveModelConfigBtn">保存并继续</button>
+        <span class="message" id="modelConfigMessage"></span>
+      </div>
+    </div>
+  </section>
 
   <section class="panel login-panel" id="loginPanel">
     <div class="panel-inner">
@@ -2613,6 +2644,7 @@
   <script>
     let currentPaperId = null;
     let currentUser = null;
+    let modelConfigReady = false;
     let busy = false;
     let fusionRunning = false;
     let creatureDexExpanded = false;
@@ -2636,6 +2668,67 @@
     const OPENALEX_EMAIL_STORAGE = "research_safari_openalex_email";
 
     const $ = (id) => document.getElementById(id);
+
+    function setModelConfigGate(config) {
+      modelConfigReady = Boolean(config?.configured);
+      $("modelBaseUrl").value = config?.openai_base_url || "https://api.openai.com/v1";
+      $("modelName").value = config?.model || "";
+      $("modelConfigMessage").textContent = modelConfigReady
+        ? `模型已配置：${config.model || "unknown"} | ${config.openai_base_url || ""}`
+        : "请先填写 OPENAI_API_KEY、OPENAI_BASE_URL 和 RESEARCH_SAFARI_MODEL。";
+      $("llmConfigPanel").style.display = modelConfigReady ? "none" : "block";
+      $("loginPanel").style.display = modelConfigReady && !currentUser ? "block" : "none";
+      $("configureModelBtn").style.display = modelConfigReady ? "inline-flex" : "none";
+      $("authStatus").textContent = modelConfigReady ? $("authStatus").textContent : "待配置模型";
+    }
+
+    async function loadModelConfig() {
+      try {
+        const config = await api("/config/llm");
+        setModelConfigGate(config);
+        $("health").textContent = config.configured
+          ? `真实模型已连接 | ${config.model}`
+          : "需要配置模型 API";
+        return config.configured;
+      } catch (error) {
+        $("health").textContent = "模型配置状态异常";
+        $("modelConfigMessage").textContent = `读取配置失败：${error.message}`;
+        $("llmConfigPanel").style.display = "block";
+        $("loginPanel").style.display = "none";
+        return false;
+      }
+    }
+
+    async function saveModelConfig() {
+      const apiKey = $("modelApiKey").value.trim();
+      const baseUrl = $("modelBaseUrl").value.trim();
+      const model = $("modelName").value.trim();
+      if (!apiKey || !baseUrl || !model) {
+        $("modelConfigMessage").textContent = "三项都必须填写。";
+        return;
+      }
+      $("saveModelConfigBtn").disabled = true;
+      $("modelConfigMessage").textContent = "正在保存模型配置...";
+      try {
+        const config = await api("/config/llm", {
+          method: "POST",
+          body: JSON.stringify({
+            openai_api_key: apiKey,
+            openai_base_url: baseUrl,
+            model,
+          }),
+        });
+        $("modelApiKey").value = "";
+        setModelConfigGate(config);
+        $("modelConfigMessage").textContent = `配置已保存：${config.model}。现在可以登录使用。`;
+        await checkHealth();
+        await checkAuth();
+      } catch (error) {
+        $("modelConfigMessage").textContent = `保存失败：${error.message}`;
+      } finally {
+        $("saveModelConfigBtn").disabled = false;
+      }
+    }
 
     function setBusy(value, text = "") {
       busy = value;
@@ -2734,7 +2827,7 @@
       try {
         const data = await api("/health");
         $("health").textContent = data.model_configured
-          ? `真实模型已连接 | ${data.llm_provider}`
+          ? `真实模型已连接 | ${data.model || data.llm_provider}`
           : `Mock 模式 | ${data.llm_provider}`;
       } catch (error) {
         $("health").textContent = "后端状态异常";
@@ -2742,6 +2835,11 @@
     }
 
     async function checkAuth() {
+      if (!modelConfigReady) {
+        setUnauthenticated();
+        $("loginPanel").style.display = "none";
+        return;
+      }
       try {
         const user = await authApi("/auth/me");
         setAuthenticated(user);
@@ -2754,6 +2852,7 @@
 
     function setAuthenticated(user) {
       currentUser = user;
+      $("llmConfigPanel").style.display = "none";
       $("loginPanel").style.display = "none";
       $("appMain").style.display = "grid";
       $("logoutBtn").style.display = "inline-flex";
@@ -2765,7 +2864,7 @@
       currentUser = null;
       currentPaperId = null;
       selectedCreatures.clear();
-      $("loginPanel").style.display = "block";
+      $("loginPanel").style.display = modelConfigReady ? "block" : "none";
       $("appMain").style.display = "none";
       $("logoutBtn").style.display = "none";
       $("authStatus").textContent = "未登录";
@@ -3648,6 +3747,14 @@
     }
 
     $("createBtn").addEventListener("click", createPaper);
+    $("saveModelConfigBtn").addEventListener("click", saveModelConfig);
+    $("configureModelBtn").addEventListener("click", () => {
+      $("llmConfigPanel").style.display = "block";
+      $("loginPanel").style.display = "none";
+      $("appMain").style.display = "none";
+      $("modelConfigMessage").textContent = "可以更新模型配置；保存后会立即生效。";
+      $("llmConfigPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     $("loginBtn").addEventListener("click", () => loginOrRegister("login"));
     $("registerBtn").addEventListener("click", () => loginOrRegister("register"));
     $("logoutBtn").addEventListener("click", logout);
@@ -3757,8 +3864,13 @@
     });
 
     loadOpenAlexConfig();
-    checkHealth();
-    checkAuth();
+    (async function initApp() {
+      const configured = await loadModelConfig();
+      if (configured) {
+        await checkHealth();
+        await checkAuth();
+      }
+    })();
   </script>
 </body>
 </html>

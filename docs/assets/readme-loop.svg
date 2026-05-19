@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520" role="img" aria-labelledby="title desc">
+  <title id="title">Research Safari core loop</title>
+  <desc id="desc">The Research Safari workflow from paper upload to quests.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#fff8e8"/>
+      <stop offset="1" stop-color="#dff0f2"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#31402e" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="520" rx="38" fill="url(#bg)"/>
+  <text x="70" y="76" fill="#17211c" font-family="Georgia, serif" font-size="42" font-weight="800">Core Loop</text>
+  <text x="70" y="112" fill="#617069" font-family="Inter, ui-sans-serif, sans-serif" font-size="20">从阅读文献到孵化假设，每一步都留下可继续生长的对象。</text>
+  <g transform="translate(70 170)" filter="url(#shadow)">
+    <g>
+      <rect width="145" height="150" rx="28" fill="#fffdf4" stroke="#dcebd5"/>
+      <circle cx="72" cy="50" r="26" fill="#237a50"/>
+      <text x="72" y="58" text-anchor="middle" fill="white" font-family="Inter, ui-sans-serif, sans-serif" font-size="22" font-weight="900">P</text>
+      <text x="72" y="104" text-anchor="middle" fill="#17211c" font-family="Georgia, serif" font-size="24" font-weight="800">Paper</text>
+      <text x="72" y="130" text-anchor="middle" fill="#617069" font-family="Inter, ui-sans-serif, sans-serif" font-size="14">PDF / text</text>
+    </g>
+    <g transform="translate(175 0)">
+      <rect width="145" height="150" rx="28" fill="#fffdf4" stroke="#dcebd5"/>
+      <circle cx="72" cy="50" r="26" fill="#65aaa3"/>
+      <text x="72" y="58" text-anchor="middle" fill="white" font-family="Inter, ui-sans-serif, sans-serif" font-size="22" font-weight="900">H</text>
+      <text x="72" y="104" text-anchor="middle" fill="#17211c" font-family="Georgia, serif" font-size="24" font-weight="800">Habitat</text>
+      <text x="72" y="130" text-anchor="middle" fill="#617069" font-family="Inter, ui-sans-serif, sans-serif" font-size="14">paper map</text>
+    </g>
+    <g transform="translate(350 0)">
+      <rect width="145" height="150" rx="28" fill="#fffdf4" stroke="#dcebd5"/>
+      <circle cx="72" cy="50" r="26" fill="#e9a93d"/>
+      <text x="72" y="58" text-anchor="middle" fill="white" font-family="Inter, ui-sans-serif, sans-serif" font-size="22" font-weight="900">C</text>
+      <text x="72" y="104" text-anchor="middle" fill="#17211c" font-family="Georgia, serif" font-size="24" font-weight="800">Creature</text>
+      <text x="72" y="130" text-anchor="middle" fill="#617069" font-family="Inter, ui-sans-serif, sans-serif" font-size="14">concepts</text>
+    </g>
+    <g transform="translate(525 0)">
+      <rect width="145" height="150" rx="28" fill="#fffdf4" stroke="#dcebd5"/>
+      <circle cx="72" cy="50" r="26" fill="#237a50"/>
+      <text x="72" y="58" text-anchor="middle" fill="white" font-family="Inter, ui-sans-serif, sans-serif" font-size="22" font-weight="900">E</text>
+      <text x="72" y="104" text-anchor="middle" fill="#17211c" font-family="Georgia, serif" font-size="24" font-weight="800">EcoPool</text>
+      <text x="72" y="130" text-anchor="middle" fill="#617069" font-family="Inter, ui-sans-serif, sans-serif" font-size="14">taxonomy</text>
+    </g>
+    <g transform="translate(700 0)">
+      <rect width="145" height="150" rx="28" fill="#fffdf4" stroke="#dcebd5"/>
+      <circle cx="72" cy="50" r="26" fill="#65aaa3"/>
+      <text x="72" y="58" text-anchor="middle" fill="white" font-family="Inter, ui-sans-serif, sans-serif" font-size="22" font-weight="900">F</text>
+      <text x="72" y="104" text-anchor="middle" fill="#17211c" font-family="Georgia, serif" font-size="24" font-weight="800">Fusion</text>
+      <text x="72" y="130" text-anchor="middle" fill="#617069" font-family="Inter, ui-sans-serif, sans-serif" font-size="14">hypothesis</text>
+    </g>
+    <g transform="translate(875 0)">
+      <rect width="145" height="150" rx="28" fill="#fffdf4" stroke="#dcebd5"/>
+      <circle cx="72" cy="50" r="26" fill="#e9a93d"/>
+      <text x="72" y="58" text-anchor="middle" fill="white" font-family="Inter, ui-sans-serif, sans-serif" font-size="22" font-weight="900">Q</text>
+      <text x="72" y="104" text-anchor="middle" fill="#17211c" font-family="Georgia, serif" font-size="24" font-weight="800">Quest</text>
+      <text x="72" y="130" text-anchor="middle" fill="#617069" font-family="Inter, ui-sans-serif, sans-serif" font-size="14">next steps</text>
+    </g>
+  </g>
+  <path d="M215 245 H245 M390 245 H420 M565 245 H595 M740 245 H770 M915 245 H945" stroke="#237a50" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>
+  <g transform="translate(70 380)">
+    <rect width="1140" height="74" rx="26" fill="#fffdf4" opacity="0.78" stroke="#ffffff"/>
+    <text x="36" y="45" fill="#237a50" font-family="Inter, ui-sans-serif, sans-serif" font-size="18" font-weight="900">Literature Scout</text>
+    <text x="220" y="45" fill="#617069" font-family="Inter, ui-sans-serif, sans-serif" font-size="18">OpenAlex 检索结果可以投喂 Creature、加入融合证据，或导入成新的 Paper Habitat。</text>
+  </g>
+</svg>

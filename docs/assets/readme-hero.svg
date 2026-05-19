@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-labelledby="title desc">
+  <title id="title">Research Safari overview</title>
+  <desc id="desc">A field-guide style hero image for Research Safari.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#fff1cf"/>
+      <stop offset="0.48" stop-color="#eaf2d5"/>
+      <stop offset="1" stop-color="#d6edf0"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#1f7a50"/>
+      <stop offset="1" stop-color="#65aaa3"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#31402e" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="560" rx="42" fill="url(#bg)"/>
+  <circle cx="124" cy="86" r="96" fill="#e9a93d" opacity="0.26"/>
+  <circle cx="1085" cy="70" r="150" fill="#65aaa3" opacity="0.18"/>
+  <circle cx="1110" cy="475" r="220" fill="#237a50" opacity="0.12"/>
+  <path d="M94 420 C260 295 360 470 520 348 S850 214 1155 332" fill="none" stroke="#237a50" stroke-width="5" stroke-dasharray="12 16" opacity="0.28"/>
+  <g filter="url(#shadow)">
+    <rect x="70" y="70" width="1140" height="420" rx="34" fill="#fffdf4" opacity="0.72" stroke="#ffffff" stroke-width="2"/>
+  </g>
+  <g transform="translate(112 112)">
+    <text x="0" y="0" fill="#237a50" font-family="Inter, ui-sans-serif, sans-serif" font-size="18" font-weight="800" letter-spacing="5">FIELD GUIDE // AGENTIC RESEARCH</text>
+    <text x="0" y="86" fill="#17211c" font-family="Georgia, serif" font-size="72" font-weight="800" letter-spacing="-4">Research Safari</text>
+    <text x="0" y="132" fill="#50615a" font-family="Inter, ui-sans-serif, sans-serif" font-size="24">把论文变成栖息地，捕捉概念精灵，融合新的科研假设。</text>
+    <g transform="translate(0 184)">
+      <rect width="178" height="50" rx="25" fill="#237a50"/>
+      <text x="89" y="32" text-anchor="middle" fill="#ffffff" font-family="Inter, ui-sans-serif, sans-serif" font-size="18" font-weight="800">Paper Habitat</text>
+      <rect x="198" width="150" height="50" rx="25" fill="#fff8df" stroke="#d7c381"/>
+      <text x="273" y="32" text-anchor="middle" fill="#6d4f12" font-family="Inter, ui-sans-serif, sans-serif" font-size="18" font-weight="800">Creature Dex</text>
+      <rect x="368" width="132" height="50" rx="25" fill="#dff0f2" stroke="#acd3d7"/>
+      <text x="434" y="32" text-anchor="middle" fill="#285a5e" font-family="Inter, ui-sans-serif, sans-serif" font-size="18" font-weight="800">Fusion Lab</text>
+    </g>
+  </g>
+  <g transform="translate(810 125)" filter="url(#shadow)">
+    <rect width="310" height="310" rx="34" fill="#fdfbf0" stroke="#d9e2cb"/>
+    <circle cx="88" cy="88" r="46" fill="url(#leaf)"/>
+    <circle cx="116" cy="116" r="17" fill="#e9a93d" stroke="#fffdf4" stroke-width="5"/>
+    <text x="155" y="88" fill="#17211c" font-family="Georgia, serif" font-size="34" font-weight="800">Spatial</text>
+    <text x="155" y="126" fill="#17211c" font-family="Georgia, serif" font-size="34" font-weight="800">Niche</text>
+    <text x="42" y="190" fill="#4e6058" font-family="Inter, ui-sans-serif, sans-serif" font-size="18">concept · rare · evidence 3/5</text>
+    <rect x="42" y="220" width="226" height="54" rx="18" fill="#e7f3ef"/>
+    <text x="155" y="253" text-anchor="middle" fill="#237a50" font-family="Inter, ui-sans-serif, sans-serif" font-size="18" font-weight="800">captured creature</text>
+  </g>
+</svg>

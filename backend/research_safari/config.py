@@ -23,7 +23,7 @@ def _load_env_file(path: Path) -> None:
         os.environ.setdefault(key, value)
 
 
-@dataclass(frozen=True)
+@dataclass
 class Settings:
     app_name: str
     env: str
@@ -91,3 +91,49 @@ def _env_bool(name: str, *, default: bool) -> bool:
 
 
 settings = get_settings()
+
+
+def update_openai_runtime_config(*, api_key: str, base_url: str, model: str) -> None:
+    settings.openai_api_key = api_key.strip()
+    settings.openai_base_url = base_url.strip()
+    settings.model = model.strip()
+    os.environ["OPENAI_API_KEY"] = settings.openai_api_key
+    os.environ["OPENAI_BASE_URL"] = settings.openai_base_url
+    os.environ["RESEARCH_SAFARI_MODEL"] = settings.model or ""
+
+
+def save_openai_config_to_env(*, api_key: str, base_url: str, model: str) -> Path:
+    config_dir = PROJECT_ROOT / "config"
+    config_dir.mkdir(parents=True, exist_ok=True)
+    env_path = config_dir / ".env"
+    values = _read_env_pairs(env_path)
+    values["OPENAI_API_KEY"] = api_key.strip()
+    values["OPENAI_BASE_URL"] = base_url.strip()
+    values["RESEARCH_SAFARI_MODEL"] = model.strip()
+    _write_env_pairs(env_path, values)
+    update_openai_runtime_config(api_key=api_key, base_url=base_url, model=model)
+    return env_path
+
+
+def _read_env_pairs(path: Path) -> dict[str, str]:
+    pairs: dict[str, str] = {}
+    if not path.exists():
+        return pairs
+    for raw_line in path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        pairs[key.strip()] = value.strip().strip('"').strip("'")
+    return pairs
+
+
+def _write_env_pairs(path: Path, values: dict[str, str]) -> None:
+    lines = [
+        "# Research Safari local configuration",
+        "# Generated/updated by the web setup panel.",
+    ]
+    for key in sorted(values):
+        value = values[key].replace("\\", "\\\\").replace('"', '\\"')
+        lines.append(f'{key}="{value}"')
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
